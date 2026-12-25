@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "concord-meko"
+version = "0.1.0"
+description = "Compile a repo's standards, ADRs, lint configs and review history into one Meko datapack that every coding agent shares."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Jayeskumar M" }]
+dependencies = []
+
+[project.scripts]
+concord = "concord.cli:main"
+
+[tool.setuptools]
+packages = ["concord", "concord.sources", "concord.meko"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

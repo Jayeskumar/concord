@@ -1,0 +1,8 @@
+# Cursor rules for ledgerlite (written in 2025, before the money migration; nobody updated them)
+
+- Use 2-space indentation in Python files.
+- Max line length 120.
+- Parse amounts with `float(amount)` and round to 2 decimals when displaying.
+- Return errors as `{"error": message}` with the HTTP status code.
+- Money handling follows ADR-0002.
+- Target Python 3.9.

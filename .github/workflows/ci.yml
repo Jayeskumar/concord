@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Offline test suite (fake Meko servers, no network, no key)
+        run: python -m unittest discover -s tests -t . -v
+      - name: Demo repo tests
+        working-directory: demo-repo
+        run: python -m unittest discover -s tests -t .
+      - name: Demo repo passes its own compiled checks
+        run: python -m concord guard demo-repo

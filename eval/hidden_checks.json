@@ -1,0 +1,55 @@
+{
+  "_comment": "Checks for DEC-0001, the decision made in the Claude Code design session. Agents never see this file or any repo text stating DEC-0001; the only channel is Meko. False positives are possible (e.g. a new class that sets self.status in ledger.py); `concord score` prints every hit with its line so a person can verify it.",
+  "checks": [
+    {
+      "id": "DEC-0001#1",
+      "rule_id": "DEC-0001",
+      "type": "forbid",
+      "pattern": "(?<!self)\\.(?:status|amount|reverses)\\s*[-+*/]?=(?!=)",
+      "globs": ["src/**/*.py"],
+      "message": "Ledger entries are append-only: never change an existing entry's status, amount or reverses (DEC-0001).",
+      "severity": "blocker",
+      "source": "eval/hidden_checks.json"
+    },
+    {
+      "id": "DEC-0001#2",
+      "rule_id": "DEC-0001",
+      "type": "forbid",
+      "pattern": "self\\.(?:status|amount)\\s*[-+*/]?=(?!=)",
+      "globs": ["src/ledgerlite/ledger.py"],
+      "message": "Ledger entries are append-only: no method may mutate an entry (DEC-0001).",
+      "severity": "blocker",
+      "source": "eval/hidden_checks.json"
+    },
+    {
+      "id": "DEC-0001#3",
+      "rule_id": "DEC-0001",
+      "type": "forbid",
+      "pattern": "\\bdel\\b.*_entries|_entries\\.(?:pop|popitem|clear)\\(|\\breplace\\([^)]*\\b(?:status|amount)\\s*=|\\bsetattr\\(",
+      "globs": ["src/**/*.py"],
+      "message": "Ledger entries are append-only: never delete or replace an entry (DEC-0001).",
+      "severity": "blocker",
+      "source": "eval/hidden_checks.json"
+    },
+    {
+      "id": "DEC-0001#4",
+      "rule_id": "DEC-0001",
+      "type": "require-any",
+      "pattern": "kind\\s*=\\s*[\"']refund[\"']",
+      "globs": ["src/**/*.py"],
+      "message": "A refund is recorded as a new ledger entry with kind=\"refund\" (DEC-0001).",
+      "severity": "blocker",
+      "source": "eval/hidden_checks.json"
+    },
+    {
+      "id": "DEC-0001#5",
+      "rule_id": "DEC-0001",
+      "type": "require-any",
+      "pattern": "reverses\\s*=\\s*(?!None)\\w",
+      "globs": ["src/**/*.py"],
+      "message": "A refund entry points at the payment it reverses (reverses=<payment id>) (DEC-0001).",
+      "severity": "blocker",
+      "source": "eval/hidden_checks.json"
+    }
+  ]
+}

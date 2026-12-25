@@ -1,0 +1,9 @@
+# Append to ~/.codex/config.toml (user scope: Codex CLI, IDE extension and desktop app share it),
+# or copy to <project>/.codex/config.toml (project scope: loaded only for trusted projects).
+# The key comes from the MEKO_API_KEY environment variable. Never paste a key into this file.
+[mcp_servers.meko]
+url = "https://mcp.mekodata.ai/mcp"
+bearer_token_env_var = "MEKO_API_KEY"
+http_headers = { "User-Agent" = "meko-mcp-installer/1.0" }
+startup_timeout_sec = 20
+tool_timeout_sec = 120

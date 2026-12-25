@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.concord/build/
+.concord-push.json
+demo-repo/.concord/build/
+# local secrets never belong in the repo
+.env
+*.key
